@@ -1,10 +1,9 @@
-# Ask-GPT-2: Fine-Tuning GPT-2 for Helpful Question Answering
+# Ask-GPT-2
 
-I was curious about how language models can be steered toward specific tasks and become more helpful with just a bit of guidance. I chose question answering because it's a practical task that highlights how well a model understands and responds to prompts, perfect for testing whether fine-tuning actually makes a model more helpful.
+I wanted to see how much a small language model could improve at one task with a little fine-tuning. I picked question answering because it's easy to tell whether the model actually answered.
 
-My project explores how to fine-tune a small, general-purpose language model (GPT-2) to perform basic question answering using the [Guanaco QA dataset](https://huggingface.co/datasets/mlabonne/guanaco-llama2-1k). My goal was to understand how even compact models can be guided to excel at specific tasks through fine-tuning.
+My project fine-tunes DistilGPT-2, a small version of GPT-2, to answer questions using about 1,000 examples from the [Guanaco QA dataset](https://huggingface.co/datasets/mlabonne/guanaco-llama2-1k).
 
-> Fine-tuning allows models to adapt to new tasks (like question answering), improve response relevance, and become more aligned with user intent, all without massive compute or data.
 ---
 
 ## What This Project Covers
@@ -16,9 +15,9 @@ My project explores how to fine-tune a small, general-purpose language model (GP
 
 ---
 
-## Why This Matters
+## Why Fine-Tune It?
 
-GPT-2 was originally trained to complete text, not answer questions directly. Without fine-tuning, it struggles with structure, relevance, and clarity. My project highlights how targeted examples can guide it toward more helpful behavior.
+GPT-2 was trained to continue text, so it doesn't naturally answer questions. Without fine-tuning, it struggles with structure, relevance and clarity. A small set of question-and-answer examples teaches it to actually answer.
 
 Before fine-tuning, GPT-2 tends to:
 - Continue the question as if it's part of a story, rather than answering it
@@ -46,7 +45,7 @@ You can play with the base and fine-tuned models in this interactive Colab demo:
 
 ## How It Works
 
-My codebase is modular and quite straightforward:
+The code is split into a few small files:
 
 - `train.py`: fine-tunes the model using Hugging Face's TRL (Transformer Reinforcement Learning) library
 - `inference.py`: run a prompt with either the base or fine-tuned model
